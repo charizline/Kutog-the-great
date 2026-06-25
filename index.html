@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saga ni Kutog The Great</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka+One&family=Patrick+Hand&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a0015;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Patrick Hand', cursive;
+            padding: 1.5rem;
+            transition: background 0.3s ease;
+            overflow: hidden;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            10% { transform: translate(-10px, -5px) rotate(-2deg); }
+            20% { transform: translate(10px, 5px) rotate(2deg); }
+            30% { transform: translate(-10px, -5px) rotate(-1deg); }
+            40% { transform: translate(10px, 5px) rotate(1deg); }
+            50% { transform: translate(-5px, -10px) rotate(-3deg); }
+            60% { transform: translate(5px, 10px) rotate(3deg); }
+            70% { transform: translate(-5px, -5px) rotate(0deg); }
+            80% { transform: translate(5px, 5px) rotate(1deg); }
+            90% { transform: translate(-5px, -5px) rotate(-1deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .shaking {
+            animation: shake 0.8s infinite;
+        }
+
+        @keyframes flashBang {
+            0% { background-color: #ff00c8; }
+            25% { background-color: #00ffff; }
+            50% { background-color: #ffcc00; }
+            75% { background-color: #ff00c8; }
+            100% { background-color: #0a0015; }
+        }
+
+        .flash-bg {
+            animation: flashBang 0.6s 3;
+        }
+
+        .story-container {
+            max-width: 780px;
+            width: 100%;
+            min-height: 520px;
+            background: rgba(10, 12, 22, 0.92);
+            backdrop-filter: blur(10px);
+            border: 3px solid #ff00c8;
+            border-radius: 40px 12px 40px 12px;
+            padding: 2.8rem 2.5rem;
+            box-shadow: 0 0 70px rgba(255, 0, 200, 0.3), inset 0 0 30px rgba(0, 255, 255, 0.05);
+            position: relative;
+            transition: border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .scene {
+            display: none;
+            opacity: 0;
+            flex-direction: column;
+            gap: 1.2rem;
+            transition: opacity 0.6s ease;
+            width: 100%;
+        }
+
+        .scene.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .title-main {
+            font-family: 'Bangers', cursive;
+            font-size: 3.8rem;
+            text-align: center;
+            color: #ffcc00;
+            text-shadow: 4px 4px 0 #ff00c8, 8px 8px 0 #000;
+            letter-spacing: 3px;
+            line-height: 1.1;
+        }
+
+        .title-sub {
+            font-family: 'Fredoka One', sans-serif;
+            font-size: 1.8rem;
+            text-align: center;
+            color: #00ffff;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+            letter-spacing: 2px;
+        }
+
+        .narration {
+            font-size: 1.5rem;
+            line-height: 2.2rem;
+            color: #f0f0f0;
+            text-shadow: 0 0 8px rgba(255,255,255,0.05);
+            padding: 0.5rem 1rem;
+            border-left: 6px solid #ff00c8;
+            background: rgba(255, 0, 200, 0.03);
+            border-radius: 0 20px 20px 0;
+        }
+
+        .narration .highlight {
+            color: #ffcc00;
+            font-weight: bold;
+            background: rgba(255, 0, 200, 0.2);
+            padding: 0 8px;
+            border-radius: 8px;
+        }
+
+        .narration .dragon {
+            color: #ff00c8;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 0 0 15px #ff00c8;
+        }
+
+        .dialogue {
+            font-family: 'Fredoka One', sans-serif;
+            font-size: 2.2rem;
+            text-align: center;
+            color: #00ffff;
+            background: rgba(0, 255, 255, 0.05);
+            padding: 1.2rem;
+            border-radius: 60px;
+            border: 3px dashed #ff00c8;
+            margin: 0.5rem 0;
+            letter-spacing: 2px;
+        }
+
+        .dialogue.pink {
+            color: #ff00c8;
+            border-color: #00ffff;
+        }
+
+        .scream-text {
+            font-family: 'Bangers', cursive;
+            font-size: 4.5rem;
+            text-align: center;
+            color: #ffcc00;
+            text-shadow: 0 0 40px #ff00c8, 0 0 80px #ff00c8;
+            line-height: 1.3;
+            animation: screamPulse 0.3s infinite alternate;
+        }
+
+        @keyframes screamPulse {
+            0% { transform: scale(1); color: #ffcc00; }
+            100% { transform: scale(1.2); color: #ff00c8; }
+        }
+
+        .scream-sub {
+            font-size: 2.5rem;
+            text-align: center;
+            color: #00ffff;
+            text-shadow: 0 0 30px #00ffff;
+            animation: blinkSub 0.5s infinite alternate;
+        }
+
+        @keyframes blinkSub {
+            0% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+
+        .emoji-rain {
+            font-size: 3.5rem;
+            text-align: center;
+            letter-spacing: 20px;
+            filter: drop-shadow(0 0 20px magenta);
+            margin: 0.5rem 0;
+        }
+
+        .credits-box {
+            text-align: right;
+            border-top: 3px dotted rgba(255, 0, 200, 0.3);
+            padding-top: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        .credits-box .robin-cred {
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            color: #fff;
+            text-shadow: 2px 2px 0 #ff00c8;
+        }
+        .credits-box .noeh-cred {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.4rem;
+            color: #00ffff;
+        }
+        .credits-box small {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .next-btn {
+            font-family: 'Bangers', cursive;
+            background: #ff00c8;
+            border: none;
+            color: #fff;
+            padding: 0.8rem 2.5rem;
+            font-size: 1.6rem;
+            letter-spacing: 4px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 0, 200, 0.4);
+            transition: all 0.2s ease;
+            margin-top: 1.2rem;
+            align-self: center;
+            border: 2px solid #00ffff;
+        }
+
+        .next-btn:hover {
+            transform: scale(1.05);
+            background: #00ffff;
+            color: #000;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.5);
+        }
+
+        .next-btn:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 550px) {
+            .story-container {
+                padding: 1.8rem 1.2rem;
+                min-height: 400px;
+            }
+            .title-main {
+                font-size: 2.5rem;
+            }
+            .title-sub {
+                font-size: 1.2rem;
+            }
+            .narration {
+                font-size: 1.2rem;
+                line-height: 1.8rem;
+                padding: 0.5rem 0.8rem;
+            }
+            .dialogue {
+                font-size: 1.6rem;
+                padding: 0.8rem;
+            }
+            .scream-text {
+                font-size: 2.8rem;
+            }
+            .scream-sub {
+                font-size: 1.8rem;
+            }
+            .next-btn {
+                font-size: 1.2rem;
+                padding: 0.6rem 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="story-container" id="storyContainer">
+    <!-- ===== SCENE 1: TITLE ===== -->
+    <div class="scene active" data-scene="0">
+        <div class="emoji-rain">🐉🔥🍆💀</div>
+        <h1 class="title-main">ANG SAGA NI KUTOG THE GREAT</h1>
+        <h2 class="title-sub">(O: Ang Dragon na Nagbago ng Barangay)</h2>
+        <div style="text-align:center; color:#888; font-size:1.2rem; margin-top:0.5rem;">📖 Isang Epikong Komedya ng Barangay Sakit</div>
+        <div style="text-align:center; margin-top:0.8rem; color:#555;">⬇ I-tap ang "SUSUNOD" para magpatuloy ⬇</div>
+    </div>
+
+    <!-- ===== SCENE 2: INTRO ===== -->
+    <div class="scene" data-scene="1">
+        <div class="narration">
+            <span class="highlight">Kutog</span> — taga-singil ng utang, tindero ng fishball, at <em>torpe</em> kay Aning.
+            Ang kaibigan niyang si <span class="highlight">Utog</span> ang sikat — may gold chain, 500 followers, at tawang nakakagising ng patay.
+        </div>
+        <div class="narration">
+            Pero may <span class="dragon">lihim</span> si Kutog... isang <span class="dragon">DRAGON</span> na sobrang laki — <em>parang sawang naghahanap ng biktima.</em>
+        </div>
+        <div class="dialogue" style="font-size:1.4rem;">🐉 "Pre, ang bigat ng kilos mo!" — sabi ni Utog</div>
+    </div>
+
+    <!-- ===== SCENE 3: THE DRAGON REVEAL ===== -->
+    <div class="scene" data-scene="2">
+        <div class="narration">
+            Isang araw, may <span class="highlight">Sack Race</span> ang barangay. Suot ni Kutog ang manipis na shorts.
+        </div>
+        <div class="narration">
+            Habang tumatakbo... <span style="color:#ffcc00; font-size:2rem;">PUTOK!</span> — napunit ang kanyang shorts!
+        </div>
+        <div class="narration">
+            At <span class="dragon">LUMABAS ANG DRAGON</span> — parang Godzilla na sumisidhi sa liwanag ng araw!
+        </div>
+        <div class="dialogue pink">👶 "MAY DRAGON SI KUYA KUTOG! MALAKI!"</div>
+        <div class="emoji-rain">🐉👀🔥📸</div>
+    </div>
+
+    <!-- ===== SCENE 4: Utog becomes Bading + Sword ===== -->
+    <div class="scene" data-scene="3">
+        <div class="narration">
+            Matapos ang viral video, si Utog ay <span class="highlight">na-in love</span> — hindi sa dragon, kundi kay Kutog.
+        </div>
+        <div class="narration">
+            <span style="font-size:2rem;">🏳️‍🌈</span> "Kutog... gusto ko pala ang dragon mo... <em>ikaw ang ibig kong sabihin.</em> Bading na ako!"
+        </div>
+        <div class="narration">
+            Bumili si Utog ng <span style="color:#ffcc00; font-size:1.8rem;">ESPADA</span> (katana galing Quiapo) — may nakaukit na <em>"Utog's Revenge"</em>.
+        </div>
+        <div class="dialogue">🗡️ "Kung may dragon ka, kailangan mo ng espada! Mahal!"</div>
+    </div>
+
+    <!-- ===== SCENE 5: THE POKE (Preparation) ===== -->
+    <div class="scene" data-scene="4">
+        <div class="narration">
+            Sa dressing room, nag-practice si Utog ng sword moves — <em>puro sabog, muntik nang matamaan si Kutog.</em>
+        </div>
+        <div class="narration">
+            Nainis si Kutog. Kinuha niya ang isang <span style="color:#ffcc00;">keychain na hugis espada</span> — <strong>pero mukhang tite.</strong> (Bilihan 'yun sa tabi ng simbahan, tig-dos.)
+        </div>
+        <div class="narration">
+            Itinuro ni Kutog kay Utog... at <span style="color:#ff00c8; font-size:2rem;">TINUSOK</span> ito sa braso ni Utog — <em>mahina lang naman, parang kiliti.</em>
+        </div>
+        <div class="dialogue pink" style="font-size:1.6rem;">🔑 "Eto, spada ko! Tigilan mo na 'yang katana mo!"</div>
+    </div>
+
+    <!-- ===== SCENE 6: CLIMAX - THE SCREAM ===== -->
+    <div class="scene" data-scene="5">
+        <div class="scream-text">"AAAAHHHHH!"</div>
+        <div class="scream-sub">"TINUSOK NA! AHHH... ANG LAKI!"</div>
+        <div class="emoji-rain" style="font-size:4rem;">🗡️💥😱🍆🔥</div>
+        <div class="narration" style="border-left-color:#ffcc00; text-align:center;">
+            Napatalon si Utog. Bumukas ang pinto. Nandiyan ang buong production team — pati si Aling Nena na may dalang pandesal.
+        </div>
+        <div class="dialogue" style="font-size:1.2rem;">🎬 "Kutog... anong ginawa mo?!" — tanong ng director</div>
+    </div>
+
+    <!-- ===== SCENE 7: AFTERMATH / VIRAL ===== -->
+    <div class="scene" data-scene="6">
+        <div class="narration">
+            Nag-viral ang sigaw ni Utog. Hashtag <span class="highlight">#UtogTinusok</span> — trending sa TikTok.
+        </div>
+        <div class="narration">
+            Komento ng netizens: <br>
+            <span style="color:#ffcc00;">"Ang liit ng keychain, pero ang sigaw parang tinaga ng tunay!"</span>
+        </div>
+        <div class="narration">
+            Si Utog, imbes na mahiya, gumawa ng vlog: <br>
+            <span style="color:#00ffff;">"Utog's Confessions: Ang Tunay na Pag-ibig ay Walang Sukat (Pero May Tite)."</span>
+        </div>
+        <div class="dialogue pink" style="font-size:1.4rem;">🤝 "Kutog... kaibigan pa rin kita. Salamat sa keychain."</div>
+    </div>
+
+    <!-- ===== SCENE 8: CREDITS / THE END ===== -->
+    <div class="scene" data-scene="7">
+        <div class="title-main" style="font-size:3rem;">📜 EPILOGO</div>
+        <div class="narration" style="border-left-color:#ffcc00;">
+            <span class="highlight">Aral ng Kwento:</span> <br>
+            <em>"Huwag mong ikahiya ang iyong dragon — at kung may keychain kang hugis tite, gamitin mo nang may pananagutan."</em>
+        </div>
+        <div class="credits-box">
+            <div class="robin-cred">🐉 Kutog The Great — Tagadala ng Dragon</div>
+            <div class="robin-cred" style="color:#ff00c8; text-shadow:2px 2px 0 #000;">🏳️‍🌈 Utog — Ang Bading na may Espada</div>
+            <div class="noeh-cred">🎵 Soundtrack: "Tinusok Mo ang Puso Ko" — komposisyon ni <strong>Noeh</strong></div>
+            <div style="margin-top:0.8rem; color:#555; font-size:0.9rem;">Salamat sa pagbabasa. Nawa'y lumaki ang inyong dragon... at mag-ingat sa keychain. 🔥</div>
+        </div>
+    </div>
+
+    <!-- NEXT BUTTON -->
+    <button class="next-btn" id="nextBtn">▶ SUSUNOD</button>
+</div>
+
+<script>
+    (function() {
+        const scenes = document.querySelectorAll('.scene');
+        const nextBtn = document.getElementById('nextBtn');
+        const container = document.getElementById('storyContainer');
+        let currentIndex = 0;
+        let isAnimating = false;
+
+        function updateScenes(index) {
+            scenes.forEach((scene, i) => {
+                scene.classList.remove('active');
+                scene.style.display = 'none';
+            });
+            if (scenes[index]) {
+                scenes[index].style.display = 'flex';
+                void scenes[index].offsetWidth;
+                scenes[index].classList.add('active');
+            }
+        }
+
+        function triggerClimax() {
+            document.body.classList.add('shaking');
+            container.classList.add('flash-bg');
+            setTimeout(() => {
+                document.body.classList.remove('shaking');
+                container.classList.remove('flash-bg');
+            }, 2000);
+        }
+
+        function goToNext() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            if (currentIndex === 5) {
+                triggerClimax();
+            }
+
+            if (currentIndex < scenes.length - 1) {
+                currentIndex++;
+            } else {
+                currentIndex = 0;
+                document.body.classList.remove('shaking');
+                container.classList.remove('flash-bg');
+            }
+
+            updateScenes(currentIndex);
+            updateButtonText();
+
+            if (currentIndex === 5) {
+                setTimeout(() => {
+                    triggerClimax();
+                }, 300);
+            }
+
+            setTimeout(() => {
+                isAnimating = false;
+            }, 400);
+        }
+
+        function updateButtonText() {
+            if (currentIndex === scenes.length - 1) {
+                nextBtn.textContent = '🔄 SIMULAN ULIT';
+            } else {
+                nextBtn.textContent = '▶ SUSUNOD';
+            }
+        }
+
+        updateScenes(0);
+        updateButtonText();
+
+        nextBtn.addEventListener('click', goToNext);
+
+        container.addEventListener('click', function(e) {
+            if (e.target === nextBtn) return;
+            goToNext();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'Enter') {
+                e.preventDefault();
+                goToNext();
+            }
+        });
+
+        let touchStartX = 0;
+        container.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        container.addEventListener('touchend', function(e) {
+            const touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (diff > 40) {
+                e.preventDefault();
+                goToNext();
+            }
+        }, { passive: false });
+
+        console.log('🐉 SAGA NI KUTOG THE GREAT — LOADED! I-tap ang screen para magpatuloy.');
+    })();
+</script>
+
+</body>
+</html>
